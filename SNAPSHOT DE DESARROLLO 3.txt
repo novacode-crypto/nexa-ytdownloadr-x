@@ -1,0 +1,36 @@
+que se acabo el contexto23:58Claude respondió: SNAPSHOT DE DESARROLLO — NexaYTDownloaderXSNAPSHOT DE DESARROLLO — NexaYTDownloaderX
+Fecha: Junio 2026
+
+ESTADO ACTUAL DEL PROYECTO
+Extensión Chrome MV3 para descarga de videos de YouTube, conectada a backend Electron+Express llamado EngineX (puerto 7777). Stack: yt-dlp + aria2c + ffmpeg.
+
+ARCHIVOS Y SU ESTADO
+manifest.json — OK. Permisos: activeTab, scripting, storage, tabs. Host permissions: youtube.com, 127.0.0.1:7777.
+injector.js — MAIN world. Extrae datos via ytInitialPlayerResponse en carga inicial y ytInitialData en SPA navigation. Escucha yt-navigate-finish. Filtra calidades ≤480p y audio <128kbps. Guarda en sessionStorage via NEXA_VIDEO_CHANGED.
+content_script.js — Isolated world. Puente popup↔injector. Guarda nexa_last_video en sessionStorage al recibir NEXA_VIDEO_CHANGED. Envía VIDEO_CHANGED a background.
+background.js — Maneja badge NX, SET_NX_BADGE, y LOG_EVENT (reenvía al endpoint /api/download/log del backend).
+popup.html — Estructura correcta. toastContainer arriba del container principal. Botón cancelar inline con downloadBtn usando flex. estimatedSizeText como span dentro del botón.
+popup.css — OK. Tiene .nexa-toast, .nexa-toast-container, .nexa-progress-speed, .nexa-btn--canceling.
+popup.js — Estado actual con estos fixes aplicados: delegación de eventos en document para el botón, setButtonIdle/Downloading/Cancelling, restoreDownloadState con chrome.storage.session, getDataFromSessionStorage, guards !downloadState.active en loadCurrentVideoData.
+download.ts (backend) — OK compilado. Tiene: regex aria2c funcional, sistema de 2 fases (video 0-50%, audio 50-100%), endpoint /cancel/:id con taskkill+limpieza de temporales (5s delay, borra .aria2 primero luego .part y .fNNN), endpoint /log para recibir eventos del popup.
+
+PROBLEMAS RESUELTOS
+
+Scroll vertical en popup → min-height:0 en nexa-main
+injector.js tenía código de popup.js pegado → reescrito completo
+Nombre archivo content_script correcto
+Datos viejos en SPA → ytInitialData + yt-navigate-finish
+Progreso SSE → regex aria2c corregido, 2 fases
+Tamaño estimado → factor 0.65, span en botón
+Cancelación → taskkill /T /F, limpieza archivos temporales
+Persistencia al cerrar popup → chrome.storage.session
+Badge seleccionado al restaurar → comparación con String(itag)
+Logs backend → endpoint /log + background.js handler
+processOutput sin listeners → faltaban proc.stdout/stderr.on
+SyntaxError popup.js → llave faltante en loadCurrentVideoData
+
+
+PROBLEMA ACTIVO PENDIENTE
+Detección automática de video sin refrescar — el popup no detecta el video nuevo al navegar por SPA sin recargar la página. El injector emite NEXA_VIDEO_CHANGED pero no está llegando a sessionStorage. Diagnóstico pendiente: ejecutar sessionStorage.getItem('nexa_last_video') en consola de YouTube para verificar si el content_script está guardando correctamente.
+El popup se cierra al hacer click fuera (comportamiento normal de Chrome), por lo que VIDEO_CHANGED via chrome.runtime.sendMessage no llega al popup cerrado. La solución correcta es que al abrir el popup lea sessionStorage con el video actual — esto ya está implementado en getDataFromSessionStorage pero no funciona porque sessionStorage no se está actualizando.
+Siguiente paso: verificar qué devuelve sessionStorage.getItem('nexa_last_video') en la consola de YouTube después de navegar sin refrescar. Si está vacío, el problema está en el content_script — no está recibiendo o no está guardando NEXA_VIDEO_CHANGED.

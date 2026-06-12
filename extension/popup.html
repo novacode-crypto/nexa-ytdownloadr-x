@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NexaYTDownloadrX</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+
+<div id="toastContainer" class="nexa-toast-container"></div>
+
+  <div class="nexa-container">
+    <header class="nexa-header">
+      <div class="nexa-brand">
+        <img src="assets/icons/icon128.png" alt="Nexa Logo" class="nexa-logo-img" onerror="this.style.display='none'">
+        <h1 class="nexa-title">
+          <span class="line-1"><span class="text-accent">Nexa</span> YTDownloadr<span class="text-accent">X</span></span>
+        </h1>
+      </div>
+      <div id="enginePill" class="nexa-pill nexa-pill--offline">EngineX Offline</div>
+    </header>
+
+    <div class="nexa-divider"></div>
+
+    <main class="nexa-main">
+      <div class="nexa-video-info">
+        <div class="nexa-thumbnail-wrapper">
+          <img id="videoThumbnail" src="assets/icons/thumbnail.jpg" alt="Thumbnail" class="nexa-thumbnail">
+          <span id="durationBadge" class="nexa-duration-badge">--:--</span>
+        </div>
+        <h2 id="videoTitle" class="nexa-video-title">Cargando información...</h2>
+        <p id="videoUrl" class="nexa-video-url">--</p>
+      </div>
+
+      <div class="nexa-controls">
+        <div class="nexa-toggle-group">
+          <div id="toggleVideo" class="nexa-toggle nexa-toggle--active">
+            <svg class="nexa-toggle-icon" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"/>
+            </svg>
+            <div>
+              <div class="nexa-toggle-main">VIDEO</div>
+              <div class="nexa-toggle-sub">[MP4]</div>
+            </div>
+          </div>
+          <div id="toggleAudio" class="nexa-toggle">
+            <svg class="nexa-toggle-icon" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
+            </svg>
+            <div>
+              <div class="nexa-toggle-main">AUDIO</div>
+              <div class="nexa-toggle-sub">[MP3]</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="nexa-quality-section">
+          
+          <div id="qualityBadges" class="nexa-quality-badges">
+            <div class="nexa-quality-badge nexa-quality-badge--placeholder">Detectando...</div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <div class="nexa-actions">
+      <div id="progressContainer" class="nexa-progress-container">
+        <div class="nexa-progress-bar">
+          <div id="progressBar" class="nexa-progress-fill" style="width: 0%"></div>
+        </div>
+        <span id="progressText" class="nexa-progress-text">0%</span>
+      </div>
+      <div id="progressSpeed" class="nexa-progress-speed"></div>
+      
+      <div style="display: flex; gap: 8px;">
+        <button id="downloadBtn" class="nexa-btn nexa-btn--primary" style="flex: 1;">
+          <svg class="nexa-btn-icon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/>
+          </svg>
+          Iniciar Descarga <span id="estimatedSizeText" style="opacity:0.7; font-size:11px;"></span>
+        </button>
+        <button id="cancelBtn" class="nexa-btn nexa-btn--danger" style="display: none; width: 48px; justify-content: center;" title="Cancelar descarga">
+          <svg class="nexa-btn-icon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <footer class="nexa-footer">
+      <span>NexaYTDownloadrX</span>
+      <span>•</span>
+      <span>v1.0.0</span>
+    </footer>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

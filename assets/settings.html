@@ -1,0 +1,1518 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NexaEngineX</title>
+    <style>
+      @font-face {
+        font-family: "Syne";
+        src: url("./fonts/Syne-SemiBold.woff2") format("woff2");
+        font-weight: 600;
+        font-display: block;
+      }
+      @font-face {
+        font-family: "Syne";
+        src: url("./fonts/Syne-Bold.woff2") format("woff2");
+        font-weight: 700;
+        font-display: block;
+      }
+      @font-face {
+        font-family: "Syne";
+        src: url("./fonts/Syne-ExtraBold.woff2") format("woff2");
+        font-weight: 800;
+        font-display: block;
+      }
+      @font-face {
+        font-family: "DM Sans";
+        src: url("./fonts/DMSans-Regular.woff2") format("woff2");
+        font-weight: 400;
+        font-display: block;
+      }
+      @font-face {
+        font-family: "DM Sans";
+        src: url("./fonts/DMSans-Medium.woff2") format("woff2");
+        font-weight: 500;
+        font-display: block;
+      }
+      @font-face {
+        font-family: "DM Sans";
+        src: url("./fonts/DMSans-SemiBold.woff2") format("woff2");
+        font-weight: 600;
+        font-display: block;
+      }
+      @font-face {
+        font-family: "JetBrains Mono";
+        src: url("./fonts/JetBrainsMono-Regular.woff2") format("woff2");
+        font-weight: 400;
+        font-display: block;
+      }
+      @font-face {
+        font-family: "JetBrains Mono";
+        src: url("./fonts/JetBrainsMono-Medium.woff2") format("woff2");
+        font-weight: 500;
+        font-display: block;
+      }
+
+      :root {
+        --bg: #07071a;
+        --surface: #0f0f2e;
+        --border: #2d2d6b;
+        --accent: #a855f7;
+        --accent2: #06b6d4;
+        --muted: #64748b;
+        --text: #ffffff;
+        --danger: #f87171;
+        --success: #22d3ee;
+        --radius: 0.75rem;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        user-select: none;
+      }
+
+      body {
+        background: var(--bg);
+        color: var(--text);
+        font-family: "DM Sans", sans-serif;
+        font-size: 13px;
+        line-height: 1.5;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        background-image: radial-gradient(
+            ellipse 200% 120% at 80% -10%,
+            rgba(168, 85, 247, 0.2) 0%,
+            transparent 55%
+          ),
+          radial-gradient(
+            ellipse 150% 100% at 10% 110%,
+            rgba(6, 182, 212, 0.1) 0%,
+            transparent 55%
+          ),
+          linear-gradient(rgba(168, 85, 247, 0.04) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(168, 85, 247, 0.04) 1px, transparent 1px);
+        background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+      }
+
+      .title-bar {
+        height: 48px;
+        background: rgba(15, 15, 46, 0.8);
+        border-bottom: 1px solid rgba(45, 45, 107, 0.6);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 8px !important; 
+        -webkit-app-region: drag;
+        flex-shrink: 0;
+        backdrop-filter: blur(10px);
+      }
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .logo-icon {
+        width: 28px;
+        height: 28px;
+        background: rgba(168, 85, 247, 0.12);
+        border: 1px solid rgba(168, 85, 247, 0.3);
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+      .logo-text {
+        font-family: "Syne", sans-serif;
+        font-size: 15px;
+        font-weight: 800;
+        color: #fff;
+        letter-spacing: -0.03em;
+        line-height: 1;
+      }
+      .logo-accent {
+        color: var(--accent);
+      }
+
+      .window-controls {
+        display: flex !important;
+        gap: 4px !important; 
+        margin-right: 0 !important; 
+        height: 32px !important; 
+        align-items: center !important;
+      }
+      .win-btn {
+        width: 32px;
+        height: 32px;
+        border-radius: 8px !important;
+        background: transparent !important;
+        border: none !important;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer !important;
+        transition: background 0.2s;
+        -webkit-app-region: no-drag;
+      }
+      .win-btn:hover {
+        background: rgba(255, 255, 255, 0.1) !important;
+      }
+      .win-btn svg {
+        width: 10px;
+        height: 10px;
+        fill: #cbd5e1 !important;
+      }
+      .win-btn:hover svg {
+        fill: #ffffff !important;
+      }
+      .win-btn.close:hover {
+        background: #e81123 !important;
+      }
+      .win-btn.close:hover svg {
+        fill: #ffffff !important;
+      }
+
+      .app-container {
+        display: flex;
+        flex: 1;
+        overflow: hidden;
+      }
+
+      .sidebar {
+        width: 200px;
+        background: rgba(15, 15, 46, 0.6);
+        border-right: 1px solid var(--border);
+        padding: 16px 0;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+      .nav-item {
+        padding: 10px 20px;
+        cursor: pointer;
+        color: var(--muted);
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11px;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        transition: all 0.2s;
+        border-left: 3px solid transparent;
+      }
+      .nav-item:hover {
+        background: rgba(255, 255, 255, 0.04);
+        color: var(--text);
+      }
+      .nav-item.active {
+        background: rgba(168, 85, 247, 0.12);
+        color: var(--accent);
+        border-left-color: var(--accent);
+      }
+      .nav-icon {
+        width: 16px;
+        height: 16px;
+        fill: currentColor;
+      }
+
+      .content-area {
+        flex: 1;
+        padding: 32px;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+      }
+      .content-area::-webkit-scrollbar {
+        width: 3px;
+      }
+      .content-area::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      .content-area::-webkit-scrollbar-thumb {
+        background: var(--border);
+        border-radius: 99px;
+      }
+      .content-area::-webkit-scrollbar-thumb:hover {
+        background: var(--accent);
+      }
+
+      .section {
+        display: none;
+        animation: fadeIn 0.3s ease;
+        flex: 1;
+      }
+      .section.active {
+        display: flex;
+        flex-direction: column;
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(8px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .section-header {
+        margin-bottom: 24px;
+      }
+      .section-header h2 {
+        font-family: "Syne", sans-serif;
+        font-size: 22px;
+        font-weight: 700;
+        color: #fff;
+        margin-bottom: 6px;
+      }
+      .section-header p {
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      .card {
+        background: rgba(15, 15, 46, 0.7);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 16px 20px;
+        margin-bottom: 12px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        transition: border-color 0.2s;
+      }
+      .card:hover {
+        border-color: rgba(168, 85, 247, 0.4);
+      }
+      .card-info h3 {
+        font-size: 14px;
+        font-weight: 600;
+        color: #fff;
+        margin-bottom: 4px;
+      }
+      .card-info p {
+        font-size: 11px;
+        color: var(--muted);
+        font-family: "JetBrains Mono", monospace;
+      }
+
+      .toggle {
+        width: 40px;
+        height: 22px;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid var(--border);
+        border-radius: 99px;
+        position: relative;
+        cursor: pointer;
+        transition: all 0.3s;
+      }
+      .toggle::after {
+        content: "";
+        position: absolute;
+        top: 2px;
+        left: 2px;
+        width: 16px;
+        height: 16px;
+        background: var(--muted);
+        border-radius: 50%;
+        transition: all 0.3s;
+      }
+      .toggle.active {
+        background: rgba(168, 85, 247, 0.2) !important;
+        border-color: #a855f7 !important;
+      }
+      .toggle.active::after {
+        transform: translateX(18px) !important;
+        background: #a855f7 !important;
+      }
+
+      .binary-row {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 14px 16px;
+        background: rgba(15, 15, 46, 0.7);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        margin-bottom: 10px;
+      }
+      .binary-icon {
+        width: 36px;
+        height: 36px;
+        background: rgba(168, 85, 247, 0.1);
+        border: 1px solid rgba(168, 85, 247, 0.2);
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .binary-icon svg {
+        width: 18px;
+        height: 18px;
+        fill: var(--accent);
+      }
+      .binary-details {
+        flex: 1;
+      }
+      .binary-name {
+        font-family: "Syne", sans-serif;
+        font-weight: 700;
+        font-size: 13px;
+        color: #fff;
+      }
+      .binary-status {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 10px;
+        color: var(--muted);
+        margin-top: 2px;
+      }
+      .binary-status.installed {
+        color: var(--success);
+      }
+
+      .btn {
+        padding: 7px 14px;
+        background: linear-gradient(135deg, #a855f7, #7c3aed);
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        font-family: "DM Sans", sans-serif;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        box-shadow: 0 4px 12px rgba(168, 85, 247, 0.25);
+      }
+      .btn:hover:not(:disabled) {
+        filter: brightness(1.15);
+        transform: translateY(-1px);
+      }
+      .btn:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+        transform: none;
+        box-shadow: none;
+      }
+
+      .btn-success {
+        background: rgba(34, 211, 238, 0.15) !important;
+        border: 1px solid rgba(34, 211, 238, 0.4) !important;
+        color: var(--success) !important;
+        box-shadow: none !important;
+        cursor: default !important;
+      }
+      .btn-success:hover {
+        filter: none !important;
+        transform: none !important;
+      }
+
+      .btn-icon {
+        width: 28px;
+        height: 28px;
+        padding: 0;
+        background: transparent;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+      .btn-icon:hover {
+        border-color: var(--accent);
+        background: rgba(168, 85, 247, 0.1);
+      }
+      .btn-icon svg {
+        width: 14px;
+        height: 14px;
+        fill: var(--muted);
+        transition: fill 0.2s;
+      }
+      .btn-icon:hover svg {
+        fill: var(--accent);
+      }
+
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      .nexa-tooltip {
+        position: relative;
+        overflow: visible;
+      }
+      .nexa-tooltip::after {
+        content: attr(data-tooltip);
+        position: absolute;
+        bottom: calc(100% + 8px);
+        right: 0;
+        left: auto;
+        transform: translateX(0);
+        background: var(--surface);
+        border: 1px solid var(--accent);
+        color: var(--text);
+        font-family: "JetBrains Mono", monospace;
+        font-size: 10px;
+        padding: 6px 10px;
+        border-radius: 6px;
+        white-space: nowrap;
+        opacity: 0;
+        pointer-events: none;
+        transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+        z-index: 9999;
+      }
+      .nexa-tooltip:hover::after {
+        opacity: 1;
+        transform: translateY(-4px);
+      }
+
+      .spinner {
+        width: 12px;
+        height: 12px;
+        border: 2px solid rgba(255, 255, 255, 0.3);
+        border-top-color: #fff;
+        border-radius: 50%;
+        animation: spin 0.8s linear infinite;
+      }
+
+      .progress-wrapper {
+        width: 100%;
+      }
+      .progress-bar {
+        height: 4px;
+        background: rgba(255, 255, 255, 0.06);
+        border-radius: 99px;
+        overflow: hidden;
+        margin-bottom: 4px;
+      }
+      .progress-fill {
+        height: 100%;
+        width: 0%;
+        background: linear-gradient(90deg, var(--accent), var(--accent2));
+        border-radius: 99px;
+        transition: width 0.3s ease;
+      }
+      .progress-fill.error {
+        background: var(--danger);
+      }
+      .progress-text {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 9px;
+        color: var(--muted);
+        text-align: right;
+        margin: 0;
+      }
+
+      .nexa-modal-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(7, 7, 26, 0.85);
+        backdrop-filter: blur(6px);
+        z-index: 9999;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        animation: fadeIn 0.2s ease;
+      }
+      .nexa-modal-overlay.hidden {
+        display: none !important;
+      }
+
+      .nexa-modal {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        width: 90%;
+        max-width: 380px;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6),
+          0 0 0 1px rgba(168, 85, 247, 0.15);
+        animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        overflow: hidden;
+      }
+
+      .nexa-modal-header {
+        padding: 20px 20px 0;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .nexa-modal-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        background: rgba(248, 113, 113, 0.1);
+        border: 1px solid rgba(248, 113, 113, 0.3);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--danger);
+        flex-shrink: 0;
+      }
+      .nexa-modal-header h3 {
+        font-family: "Syne", sans-serif;
+        font-size: 16px;
+        font-weight: 700;
+        color: #fff;
+        margin: 0;
+      }
+      .nexa-modal-body {
+        padding: 16px 20px;
+      }
+      .nexa-modal-body p {
+        font-family: "DM Sans", sans-serif;
+        font-size: 13px;
+        color: var(--muted);
+        line-height: 1.5;
+        margin: 0;
+      }
+      .nexa-modal-footer {
+        padding: 0 20px 20px;
+        display: flex;
+        gap: 10px;
+        justify-content: flex-end;
+      }
+      .nexa-modal-footer .btn {
+        flex: 1;
+        justify-content: center;
+      }
+
+      .btn-danger {
+        background: rgba(248, 113, 113, 0.15);
+        border: 1px solid rgba(248, 113, 113, 0.4);
+        color: var(--danger);
+        box-shadow: 0 4px 12px rgba(248, 113, 113, 0.15);
+      }
+      .btn-danger:hover:not(:disabled) {
+        background: var(--danger);
+        color: #fff;
+        box-shadow: 0 4px 16px rgba(248, 113, 113, 0.4);
+      }
+
+      @keyframes slideUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px) scale(0.98);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+
+      .nexa-terminal {
+        background: #050510;
+        border-top: 1px solid var(--border);
+        display: flex;
+        flex-direction: column;
+        height: 240px;
+        flex-shrink: 0;
+        margin: 0 -32px -32px -32px;
+        margin-top: auto;
+      }
+
+      .nexa-terminal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 8px 16px;
+        background: rgba(15, 15, 46, 0.95);
+        border-bottom: 1px solid var(--border);
+        flex-shrink: 0;
+      }
+
+      .nexa-terminal-title {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11px;
+        font-weight: 500;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+      }
+
+      .nexa-terminal-title svg {
+        width: 14px;
+        height: 14px;
+        stroke: var(--accent);
+      }
+
+      .nexa-terminal-status {
+        color: var(--success);
+        font-size: 9px;
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        animation: pulse-status 2s ease-in-out infinite;
+      }
+
+      @keyframes pulse-status {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.4;
+        }
+      }
+
+      .nexa-terminal-btn {
+        background: transparent;
+        border: 1px solid var(--border);
+        color: var(--muted);
+        padding: 4px 10px;
+        border-radius: 4px;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 10px;
+        font-weight: 500;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        transition: all 0.2s ease;
+      }
+
+      .nexa-terminal-btn:hover {
+        border-color: var(--danger);
+        color: var(--danger);
+        background: rgba(248, 113, 113, 0.08);
+      }
+
+      .nexa-terminal-btn svg {
+        width: 12px;
+        height: 12px;
+      }
+
+      .nexa-terminal-output {
+        flex: 1;
+        overflow-y: auto;
+        padding: 10px 16px;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11px;
+        line-height: 1.6;
+        scroll-behavior: smooth;
+      }
+
+      .nexa-terminal-output::-webkit-scrollbar {
+        width: 5px;
+      }
+      .nexa-terminal-output::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      .nexa-terminal-output::-webkit-scrollbar-thumb {
+        background: var(--border);
+        border-radius: 3px;
+      }
+      .nexa-terminal-output::-webkit-scrollbar-thumb:hover {
+        background: var(--accent);
+      }
+
+      .log-entry {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 3px;
+        animation: logFadeIn 0.25s ease-out;
+      }
+
+      @keyframes logFadeIn {
+        from {
+          opacity: 0;
+          transform: translateX(-4px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      .log-time {
+        color: var(--muted);
+        opacity: 0.6;
+        flex-shrink: 0;
+        font-size: 10px;
+      }
+      .log-badge {
+        font-weight: 600;
+        flex-shrink: 0;
+        width: 72px;
+        font-size: 10px;
+        letter-spacing: 0.02em;
+      }
+      .log-msg {
+        word-break: break-word;
+        font-size: 11px;
+      }
+
+      .log-entry.log-system .log-badge {
+        color: var(--accent2) !important;
+      }
+      .log-entry.log-system .log-msg {
+        color: #a5f3fc !important;
+      }
+
+      .log-entry.log-info .log-badge {
+        color: #60a5fa !important;
+      }
+      .log-entry.log-info .log-msg {
+        color: #bfdbfe !important;
+      }
+
+      .log-entry.log-success .log-badge {
+        color: var(--success) !important;
+      }
+      .log-entry.log-success .log-msg {
+        color: #a7f3d0 !important;
+      }
+
+      .log-entry.log-warn .log-badge {
+        color: #fbbf24 !important;
+      }
+      .log-entry.log-warn .log-msg {
+        color: #fde68a !important;
+      }
+
+      .log-entry.log-error .log-badge {
+        color: var(--danger) !important;
+      }
+      .log-entry.log-error .log-msg {
+        color: #fca5a5 !important;
+      }
+
+      .nexa-terminal-prompt {
+        padding: 6px 16px;
+        background: rgba(15, 15, 46, 0.6);
+        border-top: 1px solid var(--border);
+        font-family: "JetBrains Mono", monospace;
+        font-size: 10px;
+        color: var(--accent);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-shrink: 0;
+      }
+
+      .prompt-symbol {
+        color: var(--accent);
+        font-weight: 700;
+      }
+      .prompt-cursor {
+        animation: blink-cursor 1s step-end infinite;
+        color: var(--accent);
+      }
+      @keyframes blink-cursor {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0;
+        }
+      }
+      #toggleStartup.active,
+      #toggleTray.active {
+        background: rgba(168, 85, 247, 0.2) !important;
+        border-color: var(--accent) !important;
+      }
+      #toggleStartup.active::after,
+      #toggleTray.active::after {
+        transform: translateX(18px) !important;
+        background: var(--accent) !important;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="title-bar">
+      <div class="logo">
+        <div class="logo-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#a855f7">
+            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+          </svg>
+        </div>
+        <span class="logo-text"
+          ><span class="logo-accent">Nexa</span> Engine<span class="logo-accent"
+            >X</span
+          ></span
+        >
+      </div>
+
+      <div class="window-controls">
+        <button class="win-btn min" onclick="minimizeWindow()">
+          <svg viewBox="0 0 10 10">
+            <path d="M0 5 H10 V6 H0 Z" fill="#cbd5e1" />
+          </svg>
+        </button>
+        <button class="win-btn max" onclick="maximizeWindow()">
+          <svg viewBox="0 0 10 10">
+            <path d="M0 0 V10 H10 V0 Z M1 1 H9 V9 H1 Z" fill="#cbd5e1" />
+          </svg>
+        </button>
+        <button class="win-btn close" onclick="closeWindow()">
+          <svg viewBox="0 0 10 10">
+            <path d="M1 1 L9 9 M9 1 L1 9" stroke="#cbd5e1" stroke-width="1.5" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="app-container">
+      <div class="sidebar">
+        <div class="nav-item active" onclick="showSection('general', this)">
+          <svg class="nav-icon" viewBox="0 0 24 24">
+            <path
+              d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"
+            />
+          </svg>
+          General
+        </div>
+        <div class="nav-item" onclick="showSection('binaries', this)">
+          <svg class="nav-icon" viewBox="0 0 24 24">
+            <path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z" />
+          </svg>
+          Binarios
+        </div>
+        <div class="nav-item" onclick="showSection('downloads', this)">
+          <svg class="nav-icon" viewBox="0 0 24 24">
+            <path
+              d="M20 6h-8l-2-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2z"
+            />
+          </svg>
+          Descargas
+        </div>
+        <div class="nav-item" onclick="showSection('extension', this)">
+          <svg class="nav-icon" viewBox="0 0 24 24">
+            <path
+              d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"
+            />
+          </svg>
+          Extensión
+        </div>
+      </div>
+
+      <div class="content-area">
+        <div id="general" class="section active">
+          <div class="section-header">
+            <h2>Configuración General</h2>
+            <p>Controla el comportamiento del servicio en segundo plano.</p>
+          </div>
+          <div class="card">
+            <div class="card-info">
+              <h3>Iniciar con Windows</h3>
+              <p>Ejecutar NexaEngineX automáticamente al encender el equipo.</p>
+            </div>
+            <div class="toggle active" id="toggleStartup" onclick="toggleSetting(this, 'startup.launchAtStartup')"></div>
+          </div>
+          <div class="card">
+            <div class="card-info">
+              <h3>Minimizar a la Bandeja</h3>
+              <p>
+                Mantener el servicio activo en segundo plano al cerrar la
+                ventana.
+              </p>
+            </div>
+            <div
+              class="toggle active"
+              id="toggleTray"
+              onclick="toggleSetting(this, 'startup.minimizeToTray')"
+            ></div>
+          </div>
+
+          <div class="nexa-terminal">
+            <div class="nexa-terminal-header">
+              <div class="nexa-terminal-title">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <polyline points="4 17 10 11 4 5"></polyline>
+                  <line x1="12" y1="19" x2="20" y2="19"></line>
+                </svg>
+                <span>System Console</span>
+                <span class="nexa-terminal-status">● LIVE</span>
+              </div>
+              <button id="clearTerminalBtn" class="nexa-terminal-btn">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <polyline points="3 6 5 6 21 6"></polyline>
+                  <path
+                    d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"
+                  ></path>
+                </svg>
+                Limpiar
+              </button>
+            </div>
+            <div id="terminalOutput" class="nexa-terminal-output">
+              <div class="log-entry log-system">
+                <span class="log-time">[00:00:00]</span>
+                <span class="log-badge">[SYSTEM]</span>
+                <span class="log-msg">Inicializando NexaEngineX v1.0.0...</span>
+              </div>
+            </div>
+            <div class="nexa-terminal-prompt">
+              <span class="prompt-symbol">❯</span>
+              <span class="prompt-cursor">_</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="binaries" class="section">
+          <div class="section-header">
+            <h2>Gestión de Binarios</h2>
+            <p>
+              NexaEngineX requiere estas herramientas para procesar las
+              descargas.
+            </p>
+          </div>
+          <div id="binariesContainer"></div>
+          <div
+            style="
+              margin-top: 20px;
+              padding-top: 16px;
+              border-top: 1px solid var(--border);
+            "
+          >
+            <button
+              id="btn-clean-all"
+              class="btn"
+              style="
+                background: rgba(248, 113, 113, 0.15);
+                border: 1px solid rgba(248, 113, 113, 0.3);
+                color: var(--danger);
+                box-shadow: none;
+              "
+              onclick="cleanAllBinaries()"
+            >
+              <svg
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+              >
+                <path
+                  d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"
+                />
+              </svg>
+              Limpiar Todo y Reiniciar
+            </button>
+            <p
+              style="
+                font-size: 10px;
+                color: var(--muted);
+                margin-top: 8px;
+                font-family: 'JetBrains Mono', monospace;
+              "
+            >
+              Elimina todos los binarios instalados y archivos temporales.
+            </p>
+          </div>
+        </div>
+
+        <div id="downloads" class="section">
+          <div class="section-header">
+            <h2>Preferencias de Descarga</h2>
+            <p>Define dónde y cómo se guardan tus archivos.</p>
+          </div>
+          <div class="card">
+            <div class="card-info">
+              <h3>Carpeta de Destino</h3>
+              <p
+                id="downloadPathDisplay"
+                style="
+                  color: var(--accent);
+                  font-family: 'JetBrains Mono', monospace;
+                  font-size: 11px;
+                "
+              >
+                Cargando...
+              </p>
+            </div>
+            <button class="btn" onclick="changeDownloadPath()">Cambiar</button>
+          </div>
+        </div>
+
+        <div id="extension" class="section">
+          <div class="section-header">
+            <h2>Instalar Extensión de Navegador</h2>
+            <p>
+              Instala NexaYTDownloadrX en Chrome o Edge para comenzar a
+              descargar.
+            </p>
+          </div>
+          <div
+            class="card"
+            style="flex-direction: column; align-items: flex-start; gap: 12px"
+          >
+            <div
+              style="display: flex; align-items: center; gap: 12px; width: 100%"
+            >
+              <div class="binary-icon" style="width: 48px; height: 48px">
+                <svg viewBox="0 0 24 24" style="width: 24px; height: 24px">
+                  <path
+                    d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"
+                  />
+                </svg>
+              </div>
+              <div class="card-info" style="flex: 1">
+                <h3>NexaYTDownloadrX.crx</h3>
+                <p>
+                  Paquete de extensión listo para instalar en navegadores
+                  basados en Chromium.
+                </p>
+              </div>
+            </div>
+            <button
+              class="btn"
+              style="width: 100%; justify-content: center"
+              onclick="openExtensionFolder()"
+            >
+              <svg
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+              >
+                <path
+                  d="M20 6h-8l-2-2H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm0 12H4V8h16v10z"
+                />
+              </svg>
+              Abrir Carpeta de la Extensión
+            </button>
+            <p
+              style="
+                font-size: 10px;
+                color: var(--muted);
+                font-family: 'JetBrains Mono', monospace;
+                line-height: 1.4;
+              "
+            >
+              <strong>Instrucciones:</strong> 1. Abre chrome://extensions/
+              <br />
+              2. Activa el "Modo de desarrollador" (esquina superior derecha).
+              <br />
+              3. Arrastra el archivo .crx desde la carpeta que se abrirá a esta
+              ventana.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="nexa-modal-overlay" class="nexa-modal-overlay hidden">
+      <div class="nexa-modal">
+        <div class="nexa-modal-header">
+          <div class="nexa-modal-icon">
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M3 6h18" />
+              <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
+              <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
+            </svg>
+          </div>
+          <h3 id="nexa-modal-title">Confirmar acción</h3>
+        </div>
+        <div class="nexa-modal-body">
+          <p id="nexa-modal-message">Mensaje de confirmación aquí.</p>
+        </div>
+        <div class="nexa-modal-footer">
+          <button
+            id="nexa-modal-cancel"
+            class="btn btn-secondary"
+            style="
+              background: transparent;
+              border: 1px solid var(--border);
+              color: var(--text);
+            "
+          >
+            Cancelar
+          </button>
+          <button id="nexa-modal-confirm" class="btn btn-danger">
+            Sí, limpiar todo
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      window.addEventListener("error", (e) =>
+        console.error(
+          "ERROR CRITICO DETECTADO:",
+          e.message,
+          e.filename,
+          e.lineno
+        )
+      );
+
+      const { ipcRenderer } = require("electron");
+
+      function minimizeWindow() {
+        ipcRenderer.send("window-minimize");
+      }
+      function maximizeWindow() {
+        ipcRenderer.send("window-maximize");
+      }
+      function closeWindow() {
+        ipcRenderer.send("window-close");
+      }
+
+      function showSection(id, el) {
+        document
+          .querySelectorAll(".section")
+          .forEach((s) => s.classList.remove("active"));
+        document
+          .querySelectorAll(".nav-item")
+          .forEach((n) => n.classList.remove("active"));
+        document.getElementById(id).classList.add("active");
+        el.classList.add("active");
+      }
+
+      function toggleSetting(el, key) {
+        el.classList.toggle("active");
+        ipcRenderer.send("update-config", key, el.classList.contains("active"));
+      }
+
+      async function changeDownloadPath() {
+        const newPath = await ipcRenderer.invoke("select-download-path");
+        if (newPath) {
+          document.getElementById("downloadPathDisplay").textContent = newPath;
+        }
+      }
+
+      async function init() {
+        try {
+          const config = (await ipcRenderer.invoke("get-config")) || {};
+
+          const toggleStartup = document.getElementById("toggleStartup");
+          const toggleTray = document.getElementById("toggleTray");
+
+          toggleStartup.classList.add("active");
+          toggleTray.classList.add("active");
+
+          document.getElementById("downloadPathDisplay").textContent =
+            config.downloads?.directory ||
+            "Predeterminado (Downloads/YTDownloadX)";
+
+          loadBinaries();
+          initTerminal();
+        } catch (error) {
+          console.error("[NexaEngineX] Error al inicializar:", error);
+        }
+      }
+
+      let isInstalling = {};
+
+      async function loadBinaries() {
+        const status = await ipcRenderer.invoke("check-binaries-status");
+        const container = document.getElementById("binariesContainer");
+
+        // Adaptado al formato del backend: { allInstalled: boolean, missing: string[] }
+        const binaries = [
+          {
+            name: "yt-dlp",
+            installed: !status.missing.includes("yt-dlp"),
+            desc: "Motor principal de extraccion multimedia",
+          },
+          {
+            name: "ffmpeg",
+            installed: !status.missing.includes("ffmpeg"),
+            desc: "Conversion y fusion de audio/video",
+          },
+          {
+            name: "aria2c",
+            installed: !status.missing.includes("aria2c"),
+            desc: "Gestor de descargas multiparte acelerado",
+          },
+        ];
+
+        container.innerHTML = binaries
+          .map(
+            (bin) => `
+        <div class="binary-row" id="row-${bin.name}">
+          <div class="binary-icon">
+            <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+          </div>
+          <div class="binary-details">
+            <div class="binary-name" id="name-${bin.name}">
+              ${bin.name}
+            </div>
+            <div class="binary-status ${
+              bin.installed ? "installed" : ""
+            }" id="status-${bin.name}">
+              ${bin.installed ? "Instalado y listo" : "No instalado"}
+            </div>
+            <div style="font-size:10px; color:#64748b; margin-top:2px;">${
+              bin.desc
+            }</div>
+            
+            <div class="progress-wrapper" id="progress-${
+              bin.name
+            }" style="display: none; margin-top: 8px;">
+              <div class="progress-bar">
+                <div class="progress-fill" id="fill-${
+                  bin.name
+                }" style="width: 0%"></div>
+              </div>
+              <p class="progress-text" id="text-${
+                bin.name
+              }">Descargando... 0%</p>
+            </div>
+          </div>
+          <div style="display: flex; gap: 6px; align-items: center;">
+            <button class="btn ${
+              bin.installed ? "btn-success" : ""
+            }" id="btn-action-${bin.name}" ${
+              bin.installed ? "disabled" : ""
+            } onclick="handleBinaryAction('${bin.name}')">
+              ${bin.installed ? "OK" : "Instalar"}
+            </button>
+          </div>
+        </div>
+      `
+          )
+          .join("");
+      }
+
+      async function handleBinaryAction(name) {
+        const btn = document.getElementById(`btn-action-${name}`);
+        const statusEl = document.getElementById(`status-${name}`);
+        const progressWrapper = document.getElementById(`progress-${name}`);
+        const progressFill = document.getElementById(`fill-${name}`);
+        const progressText = document.getElementById(`text-${name}`);
+
+        if (isInstalling[name]) {
+          btn.innerHTML = `<div class="spinner"></div> Deteniendo...`;
+          await ipcRenderer.invoke("stop-binary-install", name);
+          isInstalling[name] = false;
+          btn.innerHTML = "Reintentar";
+          btn.classList.remove("btn-success");
+          btn.disabled = false;
+          statusEl.textContent = "Instalacion cancelada";
+          statusEl.classList.remove("installed");
+          progressWrapper.style.display = "none";
+          progressFill.classList.remove("error");
+          return;
+        }
+
+        isInstalling[name] = true;
+        btn.innerHTML = `<div class="spinner"></div> Detener`;
+        btn.classList.remove("btn-success");
+        btn.disabled = false;
+        statusEl.textContent = "Descargando...";
+        statusEl.classList.remove("installed");
+        progressWrapper.style.display = "block";
+        progressFill.classList.remove("error");
+        progressFill.style.width = "0%";
+
+        let fakeProgress = 0;
+        const progressInterval = setInterval(() => {
+          if (!isInstalling[name]) {
+            clearInterval(progressInterval);
+            return;
+          }
+          fakeProgress += Math.random() * 5;
+          if (fakeProgress > 95) fakeProgress = 95;
+          progressFill.style.width = `${fakeProgress}%`;
+          progressText.textContent = `Descargando... ${Math.floor(
+            fakeProgress
+          )}%`;
+        }, 300);
+
+        try {
+          const success = await ipcRenderer.invoke("install-binary", name);
+          clearInterval(progressInterval);
+
+          if (success) {
+            isInstalling[name] = false;
+            progressFill.style.width = "100%";
+            progressText.textContent = "Completado";
+            btn.innerHTML = "OK";
+            btn.classList.add("btn-success");
+            btn.disabled = true;
+            statusEl.textContent = "Instalado y listo";
+            statusEl.classList.add("installed");
+
+            setTimeout(() => {
+              progressWrapper.style.display = "none";
+            }, 1500);
+          } else {
+            isInstalling[name] = false;
+            btn.innerHTML = "Reintentar";
+            btn.disabled = false;
+            statusEl.textContent = "Fallo o fue cancelado";
+            progressText.textContent = "Error";
+            progressFill.classList.add("error");
+          }
+        } catch (err) {
+          clearInterval(progressInterval);
+          isInstalling[name] = false;
+          btn.innerHTML = "Reintentar";
+          btn.disabled = false;
+          statusEl.textContent = "Error de red";
+          progressFill.classList.add("error");
+        }
+      }
+
+      function showNexaConfirm(title, message) {
+        return new Promise((resolve) => {
+          const overlay = document.getElementById("nexa-modal-overlay");
+          const titleEl = document.getElementById("nexa-modal-title");
+          const msgEl = document.getElementById("nexa-modal-message");
+          const cancelBtn = document.getElementById("nexa-modal-cancel");
+          const confirmBtn = document.getElementById("nexa-modal-confirm");
+
+          titleEl.textContent = title;
+          msgEl.textContent = message;
+          overlay.classList.remove("hidden");
+
+          const cleanup = () => {
+            overlay.classList.add("hidden");
+            cancelBtn.onclick = null;
+            confirmBtn.onclick = null;
+            overlay.onclick = null;
+          };
+
+          cancelBtn.onclick = () => {
+            cleanup();
+            resolve(false);
+          };
+          confirmBtn.onclick = () => {
+            cleanup();
+            resolve(true);
+          };
+
+          overlay.onclick = (e) => {
+            if (e.target === overlay) {
+              cleanup();
+              resolve(false);
+            }
+          };
+        });
+      }
+
+      async function cleanAllBinaries() {
+        const confirmed = await showNexaConfirm(
+          "Limpiar todos los binarios?",
+          "Esto eliminara permanentemente los archivos .exe de yt-dlp, ffmpeg y aria2, asi como cualquier archivo temporal. Deberas volver a descargarlos para usar la aplicacion."
+        );
+
+        if (!confirmed) return;
+
+        const btn = document.getElementById("btn-clean-all");
+        const originalHTML = btn.innerHTML;
+
+        btn.disabled = true;
+        btn.innerHTML = '<div class="spinner"></div> Limpiando...';
+
+        try {
+          await ipcRenderer.invoke("clean-all-binaries");
+
+          btn.innerHTML = "Limpiado";
+          btn.style.background = "rgba(34, 211, 238, 0.15)";
+          btn.style.borderColor = "rgba(34, 211, 238, 0.4)";
+          btn.style.color = "var(--success)";
+
+          setTimeout(() => {
+            btn.disabled = false;
+            btn.innerHTML = originalHTML;
+            btn.style.background = "";
+            btn.style.borderColor = "";
+            btn.style.color = "";
+            loadBinaries();
+          }, 1000);
+        } catch (err) {
+          console.error("Error al limpiar:", err);
+          btn.innerHTML = "Error";
+          btn.disabled = false;
+        }
+      }
+
+      function openExtensionFolder() {
+        ipcRenderer.send("open-extension-folder");
+      }
+
+      function initTerminal() {
+        const terminalOutput = document.getElementById("terminalOutput");
+        const clearTerminalBtn = document.getElementById("clearTerminalBtn");
+
+        function formatTime(isoString) {
+          return new Date(isoString).toLocaleTimeString("es-ES", {
+            hour12: false,
+          });
+        }
+
+        function escapeHtml(text) {
+          const div = document.createElement("div");
+          div.textContent = text;
+          return div.innerHTML;
+        }
+
+        function addLogEntry(level, message, timestamp) {
+          const logEntry = document.createElement("div");
+          logEntry.className = `log-entry log-${level}`;
+          logEntry.innerHTML = `
+          <span class="log-time">[${formatTime(timestamp)}]</span>
+          <span class="log-badge">[${level.toUpperCase()}]</span>
+          <span class="log-msg">${escapeHtml(message)}</span>
+        `;
+          terminalOutput.appendChild(logEntry);
+          terminalOutput.scrollTo({
+            top: terminalOutput.scrollHeight,
+            behavior: "smooth",
+          });
+          if (terminalOutput.children.length > 500) {
+            terminalOutput.removeChild(terminalOutput.firstChild);
+          }
+        }
+
+        ipcRenderer.on("app-log", (event, data) => {
+          addLogEntry(data.level, data.message, data.timestamp);
+        });
+
+        if (clearTerminalBtn) {
+          clearTerminalBtn.addEventListener("click", () => {
+            terminalOutput.innerHTML = "";
+            addLogEntry(
+              "system",
+              "Terminal limpiada por el usuario.",
+              new Date().toISOString()
+            );
+          });
+        }
+      }
+
+      init();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,23 @@
+﻿# Dependencias
+node_modules/
+
+# Archivos de compilación de TypeScript y Electron
+dist/
+out/
+build/
+
+# Binarios descargados (se generan localmente)
+bin/
+
+# Carpetas de descargas accidentales en la raíz
+downloads/
+YTDownloadX/
+
+# Archivos de sistema y editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# La carpeta de build de la extensión (si se genera automáticamente)
+extension-build/
